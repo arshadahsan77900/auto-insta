@@ -1,0 +1,9 @@
+=== Create Video started at 2026-02-21T11:49:11.779Z ===
+[2026-02-21T11:49:12.336Z] Topic (index 2): "A small act of honesty that changed everything"
+[2026-02-21T11:49:16.416Z] Generating script with Groq AI...
+[2026-02-21T11:50:01.604Z] ERROR: fetch failed
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:13510:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async generateScript (C:\Users\Ahsan\Desktop\free\short-video-maker\automation\create_video.js:58:20)
+    at async main (C:\Users\Ahsan\Desktop\free\short-video-maker\automation\create_video.js:96:21)

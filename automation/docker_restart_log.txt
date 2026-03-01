@@ -1,0 +1,39 @@
+--- Docker Restart at 2026-02-21T06:45:43.787Z ---
+[2026-02-21T06:45:43.810Z] Shutting down WSL...
+[2026-02-21T06:46:00.534Z] WSL shutdown error (may be OK): spawnSync C:\WINDOWS\system32\cmd.exe ETIMEDOUT
+[2026-02-21T06:46:17.686Z] Killing Docker processes...
+[2026-02-21T06:46:21.781Z] Docker Desktop killed
+[2026-02-21T06:46:32.114Z] Starting Docker Desktop...
+[2026-02-21T06:46:32.168Z] Waiting for Docker to start (this may take 1-2 minutes)...
+[2026-02-21T06:46:52.782Z] Attempt 1/30 - not ready: 
+[2026-02-21T06:47:12.992Z] Attempt 2/30 - not ready: 
+[2026-02-21T06:47:33.951Z] Attempt 3/30 - not ready: 
+[2026-02-21T06:47:54.681Z] Attempt 4/30 - not ready: 
+[2026-02-21T06:48:15.294Z] Attempt 5/30 - not ready: 
+[2026-02-21T06:48:36.002Z] Attempt 6/30 - not ready: 
+[2026-02-21T06:48:56.291Z] Attempt 7/30 - not ready: 
+[2026-02-21T06:49:16.409Z] Attempt 8/30 - not ready: 
+[2026-02-21T06:49:31.508Z] Attempt 9/30 - not ready: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path 
+[2026-02-21T06:49:47.109Z] Attempt 10/30 - not ready: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path 
+[2026-02-21T06:50:07.418Z] Attempt 11/30 - not ready: 
+[2026-02-21T06:50:27.604Z] Attempt 12/30 - not ready: 
+[2026-02-21T06:50:47.746Z] Attempt 13/30 - not ready: 
+[2026-02-21T06:51:08.175Z] Attempt 14/30 - not ready: 
+[2026-02-21T06:51:28.539Z] Attempt 15/30 - not ready: 
+[2026-02-21T06:51:48.777Z] Attempt 16/30 - not ready: 
+[2026-02-21T06:52:08.874Z] Attempt 17/30 - not ready: 
+[2026-02-21T06:52:29.068Z] Attempt 18/30 - not ready: 
+[2026-02-21T06:52:49.335Z] Attempt 19/30 - not ready: 
+[2026-02-21T06:53:09.575Z] Attempt 20/30 - not ready: 
+[2026-02-21T06:53:29.826Z] Attempt 21/30 - not ready: 
+[2026-02-21T06:53:50.644Z] Attempt 22/30 - not ready: 
+[2026-02-21T06:54:11.625Z] Attempt 23/30 - not ready: 
+[2026-02-21T06:54:33.221Z] Attempt 24/30 - not ready: 
+[2026-02-21T06:54:54.303Z] Attempt 25/30 - not ready: 
+[2026-02-21T06:55:15.220Z] Attempt 26/30 - not ready: 
+[2026-02-21T06:55:35.603Z] Attempt 27/30 - not ready: 
+[2026-02-21T06:55:56.019Z] Attempt 28/30 - not ready: 
+[2026-02-21T06:56:16.192Z] Attempt 29/30 - not ready: 
+[2026-02-21T06:56:36.590Z] Attempt 30/30 - not ready: 
+[2026-02-21T06:56:36.685Z] Docker failed to start after 5 minutes
+[2026-02-21T06:56:36.754Z] === Docker restart FAILED ===

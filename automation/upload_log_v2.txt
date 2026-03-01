@@ -1,0 +1,20 @@
+--- Upload v2 started at 2026-02-20T19:06:31.711Z ---
+[2026-02-20T19:06:31.723Z] === Instagram Reel Upload v2 (with cover photo) ===
+[2026-02-20T19:06:32.056Z] Video: videos/video_001.mp4
+[2026-02-20T19:06:32.077Z] File size: 25.94 MB
+[2026-02-20T19:06:32.133Z] Cover image: C:\Users\Ahsan\Desktop\free\short-video-maker\automation\videos\cover_temp.jpg
+[2026-02-20T19:06:32.227Z] [OK] Session restored from saved file
+[2026-02-20T19:06:32.381Z] [OK] Video loaded (27195488 bytes)
+[2026-02-20T19:06:32.545Z] [OK] Cover image loaded (33267 bytes)
+[2026-02-20T19:06:32.683Z] [...] Uploading video to Instagram...
+[2026-02-20T19:06:40.333Z] [OK] Video uploaded successfully
+[2026-02-20T19:06:40.345Z] [...] Uploading cover photo...
+[2026-02-20T19:06:41.257Z] [OK] Cover photo uploaded
+[2026-02-20T19:06:41.266Z] [...] Waiting for Instagram to process...
+[2026-02-20T19:06:41.316Z] [...] Attempt 1/30 - waiting 20 seconds...
+[2026-02-20T19:07:06.806Z] [OK] Configure returned status=ok
+[2026-02-20T19:07:06.810Z] 
+[2026-02-20T19:07:06.833Z] === VIDEO UPLOADED SUCCESSFULLY! ===
+[2026-02-20T19:07:06.848Z] Check: https://www.instagram.com/iqshotss
+[2026-02-20T19:07:06.864Z] Media ID: 3836902108105027287_69525311788
+[2026-02-20T19:07:06.877Z] Code: DU_aiN3jC7X

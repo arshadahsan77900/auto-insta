@@ -1,0 +1,12 @@
+--- Install Check at 2026-02-21T07:52:41.784Z ---
+node_modules exists: true
+  @ffmpeg-installer/ffmpeg: OK
+  @remotion/renderer: OK
+  @remotion/install-whisper-cpp: OK
+  express: OK
+  fluent-ffmpeg: OK
+  pino: OK
+  dotenv: OK
+  fs-extra: OK
+Total .pnpm entries: 716
+--- Done ---

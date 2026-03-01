@@ -1,0 +1,27 @@
+{
+  "completedTopics": [
+    {
+      "index": 0,
+      "topic": "Why kindness always wins in the end",
+      "videoId": "cmlgvas4e0006ewu5e3dh6cwc",
+      "videoPath": "videos/video_001_cmlgvas4e0006ewu5e3dh6cwc.mp4",
+      "completedAt": "2026-02-10T17:36:00.000Z"
+    },
+    {
+      "index": 1,
+      "topic": "The power of waking up early",
+      "videoId": "cmlgy5ogy0008ewu59ouvbydw",
+      "videoPath": "C:\\Users\\Ahsan\\Desktop\\free\\short-video-maker\\automation\\videos\\video_002_cmlgy5ogy0008ewu59ouvbydw.mp4",
+      "script": "I remember the days when I hit the snooze button, over and over, and started my day in chaos. But one morning, something changed. I woke up early, just before sunrise, and stepped out into the quiet morning air. It was like a new world had awakened. The sky was painted with hues of pink and orange, and the stars were still twinkling in the distance. I felt alive, refreshed, and ready to tackle the day. That moment changed everything for me. It taught me that the power of waking up early is not just about time, but about living a life that's full of purpose and passion.",
+      "searchTerms": [
+        "city dawn",
+        "morning mountains",
+        "sunrise park"
+      ],
+      "instagramUploaded": true,
+      "completedAt": "2026-02-10T18:59:39.281Z"
+    }
+  ],
+  "currentIndex": 2,
+  "videos": []
+}

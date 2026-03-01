@@ -1,0 +1,284 @@
+# ============================================================
+#  Daily Instagram Video Upload - GitHub Actions Workflow
+#  Har roz automatically ek motivational video banata hai
+#  aur Instagram pe Reel ke taur pe upload karta hai
+# ============================================================
+#
+#  SETUP:  GitHub repo mein ye Secrets add karo:
+#    - GROQ_API_KEY        : Groq API key (console.groq.com/keys)
+#    - INSTAGRAM_USERNAME  : Tumhara Instagram username
+#    - INSTAGRAM_PASSWORD  : Tumhara Instagram password
+#    - PEXELS_API_KEY      : Pexels API key (pexels.com/api/new)
+#
+# ============================================================
+
+name: Daily Instagram Video Upload
+
+on:
+  # Har roz UTC 06:00 (Pakistan time ~11:00 AM) pe chalega
+  schedule:
+    - cron: "0 6 * * *"
+
+  # Manually bhi trigger kar sakte ho GitHub Actions tab se
+  workflow_dispatch:
+    inputs:
+      video_count:
+        description: "Kitni videos banani hain (default 1)"
+        required: false
+        default: "1"
+        type: string
+
+# Permissions - repo mein progress commit karne ke liye
+permissions:
+  contents: write
+
+# Ek time pe sirf ek workflow chale
+concurrency:
+  group: daily-video-upload
+  cancel-in-progress: false
+
+env:
+  SERVER_URL: "http://localhost:3123"
+
+jobs:
+  create-and-upload-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      # ── Step 1: Code checkout (with push access) ──
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # ── Step 2: Node.js setup ──
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # ── Step 3: pnpm setup ──
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      # ── Step 4: Cache pnpm store ──
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
+      # ── Step 5: Install system dependencies (ffmpeg, chromium libs) ──
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ffmpeg \
+            curl \
+            libnss3 \
+            libdbus-1-3 \
+            libatk1.0-0 \
+            libgbm-dev \
+            libasound2 \
+            libxrandr2 \
+            libxkbcommon-dev \
+            libxfixes3 \
+            libxcomposite1 \
+            libxdamage1 \
+            libatk-bridge2.0-0 \
+            libpango-1.0-0 \
+            libcairo2 \
+            libcups2 \
+            libsdl2-dev \
+            build-essential \
+            cmake \
+            git \
+            wget
+
+      # ── Step 6: Install main project dependencies ──
+      - name: Install project dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ── Step 7: Build the project ──
+      - name: Build project
+        run: pnpm build
+
+      # ── Step 8: Cache runtime deps (whisper, kokoro, chrome) ──
+      - name: Cache runtime dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.ai-agents-az-video-generator
+          key: ${{ runner.os }}-runtime-deps-v2
+          restore-keys: |
+            ${{ runner.os }}-runtime-deps-
+
+      # ── Step 9: Install runtime dependencies (whisper, kokoro, chrome) ──
+      - name: Install runtime dependencies
+        run: node dist/scripts/install.js
+        env:
+          WHISPER_MODEL: base.en
+
+      # ── Step 10: Install automation dependencies ──
+      - name: Install automation dependencies
+        working-directory: automation
+        run: npm install
+
+      # ── Step 11: Restore Instagram session from cache ──
+      - name: Restore Instagram session
+        uses: actions/cache@v4
+        with:
+          path: automation/ig_session.json
+          key: ig-session-${{ github.ref_name }}
+          restore-keys: |
+            ig-session-
+
+      # ── Step 12: Show current progress ──
+      - name: Show current progress
+        working-directory: automation
+        run: |
+          if [ -f progress.json ]; then
+            echo "=== CURRENT PROGRESS ==="
+            node -e "
+              const p = require('./progress.json');
+              const t = require('./topics.json');
+              console.log('Completed: ' + (p.currentIndex || 0) + '/' + t.topics.length);
+              console.log('Next topic: ' + (t.topics[p.currentIndex || 0] || 'ALL DONE'));
+            "
+          else
+            echo "First run - starting fresh"
+          fi
+
+      # ── Step 13: Start short-video-maker server ──
+      - name: Start video server
+        run: |
+          node dist/index.js &
+          SERVER_PID=$!
+          echo "SERVER_PID=$SERVER_PID" >> $GITHUB_ENV
+          echo "Server started with PID: $SERVER_PID"
+
+          # Wait for server to be ready (max 3 minutes)
+          echo "Waiting for server to be ready..."
+          for i in $(seq 1 90); do
+            if curl -s http://localhost:3123/health > /dev/null 2>&1; then
+              echo "Server is ready! (took ~$((i*2)) seconds)"
+              break
+            fi
+            if [ $i -eq 90 ]; then
+              echo "Server failed to start in 3 minutes"
+              exit 1
+            fi
+            sleep 2
+          done
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          WHISPER_MODEL: base.en
+          CONCURRENCY: 1
+          LOG_LEVEL: info
+
+      # ── Step 14: Create and upload video ──
+      - name: Create video and upload to Instagram
+        working-directory: automation
+        run: |
+          VIDEO_COUNT="${{ github.event.inputs.video_count || '1' }}"
+          echo "Creating $VIDEO_COUNT video(s)..."
+
+          if [ "$VIDEO_COUNT" = "1" ]; then
+            node automate.js one
+          else
+            node automate.js batch "$VIDEO_COUNT"
+          fi
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
+          INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
+          INSTAGRAM_UPLOAD: "true"
+          SERVER_URL: "http://localhost:3123"
+        timeout-minutes: 40
+
+      # ── Step 15: Commit progress back to repo (kabhi lose nahi hoga!) ──
+      - name: Save progress to repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
+
+          if git diff --quiet automation/progress.json 2>/dev/null; then
+            echo "No progress changes to commit"
+          else
+            git add automation/progress.json
+            TOPIC_NUM=$(node -e "const p=require('./automation/progress.json'); console.log(p.currentIndex || 0)")
+            git commit -m "auto: video #${TOPIC_NUM} completed [skip ci]"
+            git push
+            echo "Progress committed and pushed!"
+          fi
+
+      # ── Step 16: Save Instagram session to cache ──
+      - name: Save Instagram session
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: automation/ig_session.json
+          key: ig-session-${{ github.ref_name }}-${{ github.run_number }}
+
+      # ── Step 17: Upload video as artifact (backup/download) ──
+      - name: Upload video artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_number }}
+          path: automation/videos/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      # ── Step 18: Upload logs ──
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ github.run_number }}
+          path: automation/logs/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      # ── Step 19: Show final status ──
+      - name: Show progress status
+        if: always()
+        working-directory: automation
+        run: |
+          if [ -f progress.json ]; then
+            echo "======================================="
+            echo "       VIDEO AUTOMATION STATUS"
+            echo "======================================="
+            node -e "
+              const p = require('./progress.json');
+              const t = require('./topics.json');
+              console.log('Total topics:  ' + t.topics.length);
+              console.log('Completed:     ' + (p.currentIndex || 0));
+              console.log('Remaining:     ' + (t.topics.length - (p.currentIndex || 0)));
+              if (p.completedTopics && p.completedTopics.length > 0) {
+                const last = p.completedTopics[p.completedTopics.length - 1];
+                console.log('');
+                console.log('Last video:    ' + last.topic);
+                console.log('Instagram:     ' + (last.instagramUploaded ? 'Uploaded' : 'Not uploaded'));
+                console.log('Completed at:  ' + last.completedAt);
+              }
+            "
+            echo "======================================="
+          else
+            echo "No progress file found - first run"
+          fi
+
+      # ── Cleanup ──
+      - name: Stop server
+        if: always()
+        run: |
+          if [ -n "$SERVER_PID" ]; then
+            kill $SERVER_PID 2>/dev/null || true
+            echo "Server stopped"
+          fi

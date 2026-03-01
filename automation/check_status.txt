@@ -1,0 +1,13 @@
+--- Status Check ---
+[2026-02-21T06:57:17.078Z] node_modules exists: false
+[2026-02-21T06:57:17.085Z] dist exists: true
+[2026-02-21T06:57:17.087Z] dist/index.js exists: true
+[2026-02-21T06:57:17.088Z] DOCKER setting in .env: DOCKER=true
+[2026-02-21T06:57:22.855Z] Docker NOT available: 
+[2026-02-21T06:57:23.014Z] Videos in automation/videos/:
+[2026-02-21T06:57:23.019Z]   cover_temp.jpg (0.03 MB)
+[2026-02-21T06:57:23.022Z]   video_001.mp4 (25.94 MB)
+[2026-02-21T06:57:23.023Z]   video_002_cmlgy5ogy0008ewu59ouvbydw.mp4 (28.52 MB)
+[2026-02-21T06:57:23.030Z] Progress: currentIndex=2
+[2026-02-21T06:57:23.032Z] Completed topics: 2
+[2026-02-21T06:57:23.034Z] --- Check Complete ---

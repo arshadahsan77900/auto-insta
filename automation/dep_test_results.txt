@@ -1,0 +1,15 @@
+sharp: ERROR - Cannot find module 'sharp'
+Require stack:
+- C:\Users\Ahsan\Desktop\free\short-video-maker\automation\test_deps.js
+onnxruntime-node: ERROR - Cannot find module 'onnxruntime-node'
+Require stack:
+- C:\Users\Ahsan\Desktop\free\short-video-maker\automation\test_deps.js
+esbuild: ERROR - Cannot find module 'esbuild'
+Require stack:
+- C:\Users\Ahsan\Desktop\free\short-video-maker\automation\test_deps.js
+express: OK
+zod: OK
+pino: OK
+dotenv: OK
+fs-extra: OK
+fluent-ffmpeg: OK
